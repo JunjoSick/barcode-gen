@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#7d1828">
+  <meta name="description" content="Offline EAN-13 calculator for Coop variable-weight labels.">
+  <title>Coop Weight Barcode Calculator</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./barcode-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./barcode-icon.svg">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">COOP.FI · WEIGHT LABEL</p>
+          <h1>EAN‑13 calculator</h1>
+        </div>
+        <span class="offline-pill"><i></i> offline-ready</span>
+      </header>
+
+      <div class="formula-strip" aria-label="Barcode structure">
+        <span class="fixed">20</span><span>PLU × 5</span><span>PRICE × 5</span><span>✓</span>
+      </div>
+
+      <div class="fields">
+        <label>
+          <span>Product code <small>5-digit PLU</small></span>
+          <div class="prefix-input"><b>20</b><input id="plu" inputmode="numeric" maxlength="5" value="30375" aria-label="5 digit product code"></div>
+        </label>
+        <label>
+          <span>Price per kg</span>
+          <div class="unit-input"><input id="price" inputmode="decimal" value="4.78" aria-label="Price per kilogram"><b>€/kg</b></div>
+        </label>
+        <label>
+          <span>Net weight</span>
+          <div class="unit-input"><input id="weight" inputmode="decimal" value="1.760" aria-label="Net weight in kilograms"><b>kg</b></div>
+        </label>
+      </div>
+
+      <section class="result-card" id="result" aria-live="polite">
+        <div class="amount-row"><span>Calculated amount</span><strong id="amount"></strong></div>
+        <div id="barcode"></div>
+        <button class="code-button" id="copy" type="button"><span id="code"></span><em id="copy-label">Copy</em></button>
+        <div class="breakdown">
+          <div><small>Prefix</small><b>20</b></div>
+          <div><small>PLU</small><b id="out-plu"></b></div>
+          <div><small>Cents</small><b id="cents"></b></div>
+          <div><small>Check</small><b id="check"></b></div>
+        </div>
+      </section>
+      <div class="empty-result" id="invalid" hidden>Enter a 5-digit PLU, positive €/kg and positive weight.</div>
+
+      <footer>Amount = round(weight × €/kg, 2) · Italian internal variable-weight EAN‑13 format</footer>
+    </section>
+  </main>
+</body>
+</html>

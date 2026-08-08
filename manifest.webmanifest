@@ -1,0 +1,13 @@
+{
+  "name": "Coop Weight Barcode Calculator",
+  "short_name": "Coop Barcode",
+  "description": "Offline EAN-13 calculator for Coop variable-weight labels.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#7d1828",
+  "icons": [
+    { "src": "./barcode-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
